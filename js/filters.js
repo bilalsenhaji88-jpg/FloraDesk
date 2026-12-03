@@ -30,3 +30,13 @@ export function searchPlants(plants, searchTerm) {
     plant.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 }
+
+export function filterByCategory(plants, category) {
+  if (category === "all") {
+    return plants;
+  }
+else{
+ return plants.filter((plant) => plant.category === category);
+}
+}
+ 

@@ -1,47 +1,38 @@
+
+
 import { fetchPlants } from "./api.js";
 import { affichage } from "./ui.js";
-import { sortPlants, searchPlants } from "./filters.js";
-
-
-let plants = [];
-
-
-const searchInput = document.getElementById("search-input");
-const categorySelect = document.getElementById("filter-category");
-const sortSelect = document.getElementById("sort-select");
-const grid = document.getElementById("plants-grid");
-
-
-function refresh() {
- 
-  let resultat = searchPlants(plants, searchInput.value);
-
- 
-  const categorie = categorySelect.value;
-  if (categorie !== "all") {
-    resultat = resultat.filter((plant) => plant.category === categorie);
-  }
-
- 
-  resultat = sortPlants(resultat, sortSelect.value);
-
-
-  affichage(resultat);
-}
-
+import { sortPlants, searchPlants, filterByCategory } from "./filters.js";
 
 async function init() {
-  try {
-    plants = await fetchPlants();
-    refresh();
-  } catch (error) {
-    grid.innerText = "Impossible de charger les plantes. Réessayez plus tard.";
+  const plants = await fetchPlants();
+
+  const sortSelect = document.getElementById("sort-select")
+  const input = document.getElementById("search-input")
+  const caSelect = document.getElementById("filter-category")
+
+  function updateDisplay() {
+    const filteredPlants = searchPlants(plants, input.value)
+
+    const catplants = filterByCategory(filteredPlants, caSelect.value)
+
+    const sortedPlants = sortPlants(catplants, sortSelect.value)
+
+    affichage(sortedPlants)
   }
 
-  
-  searchInput.addEventListener("input", refresh);
-  categorySelect.addEventListener("change", refresh);
-  sortSelect.addEventListener("change", refresh);
+  updateDisplay()
+
+
+  sortSelect.addEventListener("change", () => {
+    updateDisplay()
+  })
+  input.addEventListener("input", () => {
+    updateDisplay()
+  })
+  caSelect.addEventListener("change", () => {
+    updateDisplay()
+  })
 }
 
-init();
+init()
