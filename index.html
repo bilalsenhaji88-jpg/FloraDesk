@@ -11,6 +11,7 @@
   <header class="header">
     <div class="container header-content">
       <h1><img src="./data/logo.svg" alt=""></h1>
+      <button id="btn-ajouter">+Ajouter</button>
     </div>
   </header>
 
@@ -130,6 +131,7 @@
               <option value="Aromatique">Aromatique</option>
               <option value="Arbre fruitier">Arbre fruitier</option>
               <option value="Succulente">Succulente</option>
+              <option value="Plante ornementale">Plante ornementale</option>
             </select>
 
             <label for="sort-select" class="sr-only">Trier par</label>
@@ -148,33 +150,15 @@
         </div>
 
         <div id="plants-grid" class="plants-grid">
-          <article class="card plant-card">
-            <img src="https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?w=400" alt="Menthe Verte">
-            <div class="plant-body">
-              <div class="plant-top">
-                <span class="tag">Aromatique</span>
-                <span class="badge-critical">Stock critique</span>
-              </div>
-              <h3>Menthe Verte</h3>
-              <p class="exposure">☀️ Plein soleil</p>
-              <div class="plant-meta">
-                <span>Stock: <strong>4</strong></span>
-                <span class="price">15.00 DH</span>
-              </div>
-              <div class="card-actions">
-                <button type="button" class="btn btn-edit">Modifier</button>
-                <button type="button" class="btn btn-delete">Supprimer</button>
-              </div>
-            </div>
-          </article>
+          
         </div>
-
+            
       </section>
 
     </div>
   </main>
 
   
-
+<script type="module" src="./js/app.js"></script>
 </body>
 </html>
